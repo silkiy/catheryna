@@ -1,5 +1,14 @@
 export type BirthdayAccessState = "before" | "open" | "after" | "unavailable";
 
+export interface CountdownTimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+const emptyCountdown: CountdownTimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
 function startOfLocalDay(date: Date): Date {
   const start = new Date(date);
   start.setHours(0, 0, 0, 0);
@@ -31,4 +40,24 @@ export function getBirthdayAccessState(
 
 export function isBirthdayDay(now: Date, targetDateValue: string): boolean {
   return getBirthdayAccessState(now, targetDateValue) === "open";
+}
+
+export function getCountdownTimeLeft(
+  targetDateValue: string,
+  now: Date
+): CountdownTimeLeft {
+  if (!targetDateValue.trim() || Number.isNaN(now.getTime())) return { ...emptyCountdown };
+
+  const target = new Date(targetDateValue);
+  if (Number.isNaN(target.getTime())) return { ...emptyCountdown };
+
+  const difference = target.getTime() - now.getTime();
+  if (difference <= 0) return { ...emptyCountdown };
+
+  return {
+    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((difference / 1000 / 60) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
+  };
 }
