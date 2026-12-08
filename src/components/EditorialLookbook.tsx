@@ -77,33 +77,8 @@ export function EditorialLookbook() {
             ? `Kumpulan ${EDITORIAL_PHOTOS.length} potret dan momen khusus Catheryna.`
             : "Foto khusus Catheryna menyusul."}
         </p>
-        {/* Filter Pills */}
-        <div className="flex items-center justify-center gap-2 mt-6">
-          {[
-            { key: "all", label: "Semua Foto" },
-            { key: "portraits", label: "Potret Manis" },
-            { key: "moments", label: "Momen Kita" },
-            { key: "details", label: "Detail & Cerita" },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => {
-                setActiveFilter(tab.key as "all" | "portraits" | "moments" | "details");
-                setDisplayLimit(24);
-              }}
-              className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                activeFilter === tab.key
-                  ? "bg-[#1A1715] text-white"
-                  : "bg-white text-[#736B63] hover:bg-[#F2ECE4] border border-[#E8E2D8]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {/* Editorial Grid Layout */}
       {visiblePhotos.length > 0 ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {visiblePhotos.map((photo, idx) => (

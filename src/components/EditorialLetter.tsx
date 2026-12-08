@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Copy, Check, Sparkles } from "lucide-react";
-import { BIRTHDAY_CONFIG, EDITORIAL_LETTER, FRIEND_MESSAGE } from "@/lib/birthday-data";
+import { BIRTHDAY_CONFIG, EDITORIAL_LETTER } from "@/lib/birthday-data";
 import { soundEngine } from "@/lib/birthday-sound";
 
 export function EditorialLetter() {
@@ -54,16 +54,6 @@ export function EditorialLetter() {
               {para}
             </motion.p>
           ))}
-        </div>
-
-        {/* Message from a friend */}
-        <div className="my-10 rounded-2xl bg-[#FAF8F5] border border-[#E8E2D8] p-5 sm:p-6">
-          <p className="font-sans text-[10px] tracking-widest uppercase font-semibold text-[#A45C68] block mb-3">
-            {FRIEND_MESSAGE.eyebrow}
-          </p>
-          <p className="font-cormorant italic text-xl sm:text-2xl text-[#3A3530] leading-relaxed">
-            {FRIEND_MESSAGE.quote}
-          </p>
         </div>
 
         {/* Signature */}

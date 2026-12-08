@@ -20,6 +20,7 @@
 
 ## Component Sweep
 - [x] `OpeningPage`: Elegant Floral Invitation; pink roses; `Selamat Ulang Tahun`; `Catheryna Rachma Cloudiya`; `13 Desember 2026`; **Buka Undangan**.
+- [x] `BirthdayClosedPage` + `birthday-access.ts`: render `OpeningPage` + `Home` only on hari H; `before` / `after` / `unavailable` / invalid + `checking` locked; local calendar day matching `targetDate`; recheck every second; recheck before music; stop music when not `open`.
 - [x] `page.tsx`: `isOpened` gate renders `OpeningPage` first; button starts `Cinderella` + opens home; `EmbossedVouchers` retained.
 - [x] `page.tsx`: footer + comments + photo section copy updated.
 - [x] `layout.tsx`: Catheryna metadata; remove old URLs/images/date/location/private description.
@@ -27,8 +28,8 @@
 - [x] `ArtisanalCandle`: no stale hardcoded date; Catheryna copy.
 - [x] `OrigamiStarJar`: updated heading/button + count text; 15 notes.
 - [x] `EditorialLetter`: rendered Catheryna letter + signature + friend message.
-- [x] `EditorialLookbook`: render six photos; empty state exists when no photos; no runtime errors.
-- [x] `EmbossedVouchers`: six Catheryna vouchers; updated heading.
+- [x] `EditorialLookbook`: render six photos; empty state exists when no photos; no runtime errors; `Filter Pills` (`Semua Foto`, `Potret Manis`, `Momen Kita`, `Detail & Cerita`) rendered + `setActiveFilter`.
+- [x] `EmbossedVouchers`: six Catheryna vouchers; updated heading; rendered in `page.tsx`; `Special Tokens`, `6 Voucher Hadiah Khusus Buat Catheryna`, `Semua voucher ini berlaku khusus untukmu. Kamu bisa mengklaimnya kapan pun langsung ke WhatsApp.` verified.
 - [x] `MinimalistReplyForm`: Catheryna placeholder; stale date removed; WhatsApp still opens.
 - [x] `BirthdayConfetti`: checked stale strings.
 - [x] `AudioController`: checked stale strings.

@@ -28,6 +28,14 @@ npx tsc --noEmit
 
 The page starts with `OpeningPage`, an **Elegant Floral Invitation**. It shows pink roses, `Selamat Ulang Tahun`, `Catheryna Rachma Cloudiya`, the birthday date, and a **Buka Undangan** button. Opening the invitation renders `Home` and starts **Cinderella — Mac Miller**.
 
+## Open only on hari H
+
+The app renders `BirthdayClosedPage` unless today's local calendar day matches `BIRTHDAY_CONFIG.targetDate`. `targetDate` must contain a valid `YYYY-MM-DDTHH:mm:ss` value; the whole **local calendar day** of that value is hari H. Before/after, invalid/empty, `checking`, and `unavailable` states render locked. `currentTime` rechecks every second; **Buka Undangan** rechecks hari H before starting music; music stops when not `open`.
+
+Current `targetDate`: `2026-12-13T00:00:00` → **13 Desember 2026**, local timezone. Confirm year/timezone for production. To test another day, temporarily set `targetDate`, or unit-test `getBirthdayAccessState(now, targetDate)`.
+
+This is a **client-side gating** feature, not secure access control. Next.js may ship page JS + public assets, and direct public URLs can remain reachable; use server-side `middleware` / protected routes / protected assets if content must not leak.
+
 ## Music
 
 The active `PLAYLIST` track is:

@@ -35,20 +35,11 @@ export const BIRTHDAY_CONFIG = {
   location: "",
 };
 
-export const FRIEND_MESSAGE = {
-  eyebrow: "Kata dari teman",
-  quote:
-    "happy birthday perempuan cantikk atas nama catheryna rachma cloudiya, tetap mekarr seperti bunga yaa walaupun nantinya akan layu, bunga tetaplah bunga sayanggkuu.",
-};
-
 export const EDITORIAL_LETTER = {
   headline: "Selamat Ulang Tahun, Catheryna.",
   editionInfo: "Edisi Khusus",
   paragraphs: [
-    "Selamat ulang tahun, Catheryna.",
-    "Semoga hari ini membawa ketenangan, tawa, dan kebahagiaan yang halus. Semoga kamu dikelilingi kehangatan, diberi ruang untuk beristirahat, dan menemukan hal-hal kecil yang membuat hati terasa lega.",
-    "Di usia baru, semoga kamu tetap jadi diri kamu. Semoga hal-hal baik datang perlahan, harapan terasa nyata, dan langkah-langkah kecilmu terus berarti.",
-    "Terima kasih sudah hadir dan menjadi bagian dari cerita orang-orang di sekitarmu. Semoga Catheryna selalu mendapatkan alasan untuk tersenyum.",
+    "happy birthday perempuan cantikk atas nama catheryna rachma cloudiya, tetap mekarr seperti bunga yaa walaupun nantinya akan layu, bunga tetaplah bunga sayanggkuu."
   ],
   signOff: "Dengan hangat,",
   signature: "Seseorang yang merayakanmu",
