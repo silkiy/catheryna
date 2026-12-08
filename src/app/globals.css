@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink-roses: #F3D7D9;
+  --color-rose-paper: #FFF9F6;
+  --color-rose-ink: #2D2628;
+  --color-rose-wine: #A45C68;
+  --color-rose-line: #E9C8CC;
+  --color-rose-muted: #756A6D;
+}
+
+@layer theme {
+  :root {
+    --font-sans: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-cormorant: var(--font-cormorant), "Times New Roman", serif;
+    --font-serif: var(--font-serif), Georgia, serif;
+    --font-hand: var(--font-hand), cursive;
+  }
+}
+
+/* Custom Typography Utilities */
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Pink Roses Background */
+.linen-bg {
+  background-color: var(--color-pink-roses);
+}
+
+.card-scandi {
+  background-color: #FFFFFF;
+  border: 1px solid #EBE6DF;
+  box-shadow: 0 4px 20px -2px rgba(45, 38, 30, 0.04), 0 2px 6px -1px rgba(45, 38, 30, 0.02);
+}
+
+/* Flame animation */
+@keyframes flame-subtle {
+  0%, 100% {
+    transform: scale(1) rotate(-0.5deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 8px rgba(224, 153, 76, 0.8)) drop-shadow(0 0 16px rgba(212, 114, 55, 0.4));
+  }
+  50% {
+    transform: scale(1.05, 0.96) rotate(1deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(240, 170, 90, 0.9)) drop-shadow(0 0 22px rgba(212, 114, 55, 0.5));
+  }
+}
+
+.candle-flame-active {
+  animation: flame-subtle 2s infinite ease-in-out;
+}
+
+/* Candle Smoke */
+@keyframes candle-smoke {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translateY(-24px) scale(2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-55px) scale(3) rotate(-15deg);
+  }
+}
+
+.candle-smoke-rise {
+  animation: candle-smoke 2s forwards cubic-bezier(0.2, 0.8, 0.4, 1);
+}
+
+/* Spinning Vinyl */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-vinyl {
+  animation: vinyl-spin 4s linear infinite;
+}
+
+/* Custom Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-pink-roses);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose-wine);
+}
