@@ -45,7 +45,7 @@ export default function Home() {
   };
 
   if (accessState !== "open") {
-    return <BirthdayClosedPage state={accessState} />;
+    return <BirthdayClosedPage state={accessState} currentTime={currentTime} />;
   }
 
   if (!isOpened) {
